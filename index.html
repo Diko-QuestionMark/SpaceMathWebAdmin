@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpaceMath — Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>SpaceMath <span>Admin</span></h1>
+        <p class="subtitle">Monitoring Progres &amp; Akurasi Aljabar SMP Kelas 7</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="connectionBadge" class="badge badge-demo">Mode Demo</span>
+        <button id="refreshBtn" class="btn btn-primary" type="button">Refresh Data</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Sesi</span>
+        <strong id="statTotalSessions" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Siswa</span>
+        <strong id="statTotalPlayers" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Rata-rata Akurasi</span>
+        <strong id="statAvgAccuracy" class="stat-value">0%</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Tingkat Menang</span>
+        <strong id="statWinRate" class="stat-value">0%</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Akurasi per Bab</h2>
+        <span class="muted">Menunjukkan bagian materi yang paling sulit bagi siswa</span>
+      </div>
+      <div class="chapter-bars">
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>Bab 1 · Aljabar Dasar</span>
+            <strong id="ch1AccText">0%</strong>
+          </div>
+          <div class="bar-track"><div id="ch1Bar" class="bar-fill bar-1" style="width: 0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>Bab 2 · Suku Campuran</span>
+            <strong id="ch2AccText">0%</strong>
+          </div>
+          <div class="bar-track"><div id="ch2Bar" class="bar-fill bar-2" style="width: 0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>Bab 3 · Distributif &amp; PLSV</span>
+            <strong id="ch3AccText">0%</strong>
+          </div>
+          <div class="bar-track"><div id="ch3Bar" class="bar-fill bar-3" style="width: 0%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header table-header">
+        <h2>Riwayat Bermain</h2>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Cari nama siswa..." />
+          <select id="chapterFilter">
+            <option value="all">Semua Bab</option>
+            <option value="1">Bab 1</option>
+            <option value="2">Bab 2</option>
+            <option value="3">Bab 3</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Bab</th>
+              <th>Level</th>
+              <th>Benar</th>
+              <th>Salah</th>
+              <th>Akurasi</th>
+              <th>Status</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="sessionsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
